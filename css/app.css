@@ -114,6 +114,7 @@ h2 { font-size: 21px; line-height: 1.2; font-weight: 650; font-stretch: 94%; tex
 .shoot .veins { stroke: var(--tree-gap); stroke-width: .42; opacity: .8; }
 .touch { fill: transparent; }
 
+.soil, .done-end { position: relative; margin-top: -1px; }   /* overlaps by a hair, so no line shows where the two halves of the picture meet */
 .soil { background: var(--soil); color: var(--soil-text); padding: 2px var(--side) 30px; display: grid; gap: 14px; }
 .soil > * { width: 100%; max-width: 600px; margin-inline: auto; }
 .soil h2 { font-size: 16px; font-weight: 500; font-stretch: 100%; color: var(--quiet); }

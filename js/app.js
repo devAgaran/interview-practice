@@ -55,4 +55,5 @@ async function start() {
 }
 start();
 
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { /* not offered here; the site works without it */ });
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { /* not offered here; the site works without it */ }); }
+catch { /* some frames refuse even the question */ }
