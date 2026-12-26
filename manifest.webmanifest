@@ -1,0 +1,22 @@
+{
+  "name": "Interview Practice",
+  "short_name": "Interview",
+  "description": "Practise interview answers aloud, two minutes a day. Nothing is uploaded.",
+  "id": "./",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en-IN",
+  "background_color": "#F4B223",
+  "theme_color": "#F4B223",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today’s question", "short_name": "Today", "url": "./#drill", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

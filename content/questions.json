@@ -1,0 +1,27 @@
+{
+  "about": "The question bank. tag: Q1 can you do it, Q2 will you do it, Q3 can we work with you, All = all three. field: any, or the id of a field below. who: only for these people. approach: added when the question's topic is written. The order here is the order the daily drill uses.",
+  "fields": [
+    { "id": "data-centre", "name": "Data centre", "note": "Three questions so far. None needs a technical answer." }
+  ],
+  "questions": [
+    { "id": "3.1-1", "text": "Tell me about yourself.", "tag": "All", "round": "Any", "field": "any", "topic": "3.1", "seconds": [45, 90], "approach": "Present, Past, Future. 45 to 90 seconds. End on the role." },
+    { "id": "S1", "text": "Why should we hire you?", "tag": "All", "round": "HR", "field": "any", "topic": "3.2" },
+    { "id": "S2", "text": "Why do you want to work here?", "tag": "All", "round": "HR", "field": "any", "topic": "3.5" },
+    { "id": "S3", "text": "Describe yourself in three words.", "tag": "Q1", "round": "HR", "field": "any", "topic": "3.3" },
+    { "id": "S4", "text": "What skills from your studies or your last job will help you here?", "tag": "Q1", "round": "HR", "field": "any", "topic": "3.3" },
+    { "id": "S5", "text": "What do you do when you don't know how to do something at work?", "tag": "Q1", "round": "Behavioural", "field": "any", "topic": "2.9" },
+    { "id": "S6", "text": "Tell me about your biggest achievement.", "tag": "Q2", "round": "Behavioural", "field": "any", "topic": "2.5" },
+    { "id": "S7", "text": "Tell me about a time you had to meet a tight deadline.", "tag": "Q2", "round": "Behavioural", "field": "any", "topic": "2.6" },
+    { "id": "S8", "text": "Why are you changing careers?", "tag": "Q2", "round": "HR", "field": "any", "who": "switcher", "topic": "3.7" },
+    { "id": "S9", "text": "What is your expected CTC?", "tag": "Q2", "round": "HR", "field": "any", "topic": "3.10" },
+    { "id": "S10", "text": "What is your biggest weakness?", "tag": "Q3", "round": "HR", "field": "any", "topic": "3.4" },
+    { "id": "S11", "text": "How do you deal with a teammate who isn't doing their share?", "tag": "Q3", "round": "Behavioural", "field": "any", "topic": "2.7" },
+    { "id": "S12", "text": "What do you do in your free time?", "tag": "Q3", "round": "HR", "field": "any", "topic": "3.12" },
+    { "id": "D1", "text": "Why do you want to work in a data centre?", "tag": "Q2", "round": "HR", "field": "data-centre", "topic": "14.14" },
+    { "id": "D2", "text": "This role includes night shifts and weekends. Is that a problem for you?", "tag": "Q2", "round": "HR", "field": "data-centre", "topic": "3.11" },
+    { "id": "D3", "text": "How would you hand over your work to the next shift?", "tag": "Q3", "round": "Any", "field": "data-centre", "topic": "14.13" },
+    { "id": "3.1-2", "text": "Introduce yourself.", "tag": "All", "round": "Any", "field": "any", "topic": "3.1", "seconds": [45, 90], "approach": "The same answer as \"Tell me about yourself\". Start with \"I'm\"." },
+    { "id": "3.1-3", "text": "Walk me through your resume.", "tag": "All", "round": "Any", "field": "any", "topic": "3.1", "seconds": [45, 120], "approach": "Follow the resume's order, one line for each stage. Slow down only on the stage that fits this job. End with why here." },
+    { "id": "3.1-4", "text": "Tell me something about you that is not on your resume.", "tag": "Q3", "round": "HR", "field": "any", "topic": "3.1", "seconds": [20, 45], "approach": "One true thing that shows how you work or why you chose this field. About 30 seconds. Link it to the job." }
+  ]
+}

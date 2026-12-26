@@ -1,0 +1,19 @@
+{
+  "about": "One line a day, in this order, then again from the start. Every line was confirmed against the page in src on 26 or 27 December 2026. The English is our own wording. Thirukkural texts follow Project Madurai's edition.",
+  "lines": [
+    { "ta": ["சித்திரமும் கைப்பழக்கம்", "செந்தமிழும் நாப்பழக்கம்"], "en": "Drawing is a habit of the hand. Good speech is a habit of the tongue.", "from": "Avvaiyar, collected verses", "src": "https://ta.wikisource.org/wiki/பக்கம்:ஔவையார்_தனிப்பாடல்கள்.pdf/23" },
+    { "ta": ["தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்", "மெய்வருத்தக் கூலி தரும்."], "en": "Even when fate says no, effort pays you for the work you put in.", "from": "Thirukkural 619", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["சொல்லுதல் யார்க்கும் எளிய அரியவாம்", "சொல்லிய வண்ணம் செயல்."], "en": "Saying it is easy for anyone. Doing it the way you said is the rare part.", "from": "Thirukkural 664", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["எறும்பு ஊரக் கல்லும் தேயும்"], "en": "Where ants keep walking, even stone wears down.", "from": "Tamil proverb", "src": "https://ta.wikisource.org/wiki/பக்கம்:தமிழ்ப்_பழமொழிகள்_1.pdf/235" },
+    { "ta": ["இணரூழ்த்தும் நாறா மலரனையர் கற்றது", "உணர விரித்துரையா தார்."], "en": "People who cannot explain what they have learned are like a bunch of flowers with no scent.", "from": "Thirukkural 650", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["அருமை உடைத்தென்று அசாவாமை வேண்டும்", "பெருமை முயற்சி தரும்."], "en": "Do not lose heart because it looks too hard. The effort itself makes you equal to it.", "from": "Thirukkural 611", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "en": "Little strokes fell great oaks.", "from": "Benjamin Franklin, Poor Richard Improved, 1750", "src": "https://founders.archives.gov/documents/Franklin/01-03-02-0176" },
+    { "ta": ["பலசொல்லக் காமுறுவர் மன்றமா சற்ற", "சிலசொல்லல் தேற்றா தவர்."], "en": "It is the people who cannot say a few clear words who want to say many.", "from": "Thirukkural 649", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["தொட்டனைத் தூறும் மணற்கேணி மாந்தர்க்குக்", "கற்றனைத் தூறும் அறிவு."], "en": "Dig in the sand and water rises, as deep as you dig. Learn, and understanding rises the same way.", "from": "Thirukkural 396", "src": "https://thirukkural.net/en/kural/adhigaram-040.html" },
+    { "ta": ["எண்ணிய எண்ணியாங்கு எய்துப எண்ணியார்", "திண்ணியர் ஆகப் பெறின்."], "en": "People reach what they set out to reach, if they stay firm.", "from": "Thirukkural 666", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["சொலல்வல்லன் சோர்விலன் அஞ்சான் அவனை", "இகல்வெல்லல் யார்க்கும் அரிது."], "en": "Good with words, never careless, not afraid: such a speaker is hard for anyone to beat.", "from": "Thirukkural 647", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["வெள்ளத் தனைய மலர்நீட்டம் மாந்தர்தம்", "உள்ளத் தனையது உயர்வு."], "en": "The lotus stem grows as long as the water is deep. People rise as high as their resolve.", "from": "Thirukkural 595", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["ஊழையும் உப்பக்கம் காண்பர் உலைவின்றித்", "தாழாது உஞற்று பவர்."], "en": "Those who keep working, without slowing and without giving in, will see even fate turn back.", "from": "Thirukkural 620", "src": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html" },
+    { "ta": ["தேறற்க யாரையும் தேராது தேர்ந்தபின்", "தேறுக தேறும் பொருள்."], "en": "Trust nobody untested. Once you have tested them, trust them with the work they are fit for.", "from": "Thirukkural 509", "src": "https://thirukkural.net/en/kural/adhigaram-051.html" }
+  ]
+}

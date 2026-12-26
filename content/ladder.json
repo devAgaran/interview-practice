@@ -1,0 +1,14 @@
+{
+  "about": "The pressure ladder. Only steps with ready: true work in the app so far. The steps after 3 are settled after the area 12 research.",
+  "rule": "Move up after two steady answers in a row at your step. After a bad one, drop one step, but never back to step 1.",
+  "steps": [
+    { "step": 1, "name": "Alone, not recorded", "text": "Speak aloud. You know the question already.", "mode": "none", "ready": true },
+    { "step": 2, "name": "Sound recorded", "text": "The same, with your voice recorded.", "mode": "audio", "ready": true },
+    { "step": 3, "name": "Video, with the timer showing", "text": "The camera is on and the clock is running.", "mode": "video", "ready": true },
+    { "step": 4, "name": "A question picked for you, one take", "ready": false },
+    { "step": 5, "name": "A question you have never seen", "ready": false },
+    { "step": 6, "name": "In front of one person you know", "ready": false },
+    { "step": 7, "name": "A mock interview with a stranger or a senior", "ready": false },
+    { "step": 8, "name": "A real interview you can afford to lose", "ready": false }
+  ]
+}

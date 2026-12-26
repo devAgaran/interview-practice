@@ -1,0 +1,13 @@
+{
+  "about": "The six baseline questions. They never appear in the daily drill or the practice list, and no other question may repeat or closely paraphrase one.",
+  "think": 15,
+  "most": 120,
+  "questions": [
+    { "id": "B1", "tag": "Q1", "text": "Tell me about a problem you solved. What did you do?" },
+    { "id": "B2", "tag": "Q1", "text": "What is one of your strengths? Give me an example of using it." },
+    { "id": "B3", "tag": "Q2", "text": "Tell me about a mistake you made. What did you do next?" },
+    { "id": "B4", "tag": "Q2", "text": "Where do you want to be in three years, and what are you doing now to get there?", "future": true },
+    { "id": "B5", "tag": "Q3", "text": "Tell me about a time you disagreed with someone at work or in college. What happened?" },
+    { "id": "B6", "tag": "Q3", "text": "Tell me about a time someone criticised your work. How did you respond?" }
+  ]
+}

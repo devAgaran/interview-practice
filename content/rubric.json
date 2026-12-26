@@ -1,0 +1,52 @@
+{
+  "about": "The anchored rubric. Taken from baseline-and-rubric.md in the Project. All example answers are invented for this site.",
+  "scale": [
+    { "score": 1, "name": "Claims only", "text": "You say what you are (\"hardworking\", \"a team player\") but give no example. Or the answer works against you: it blames someone, avoids the question, or never reaches a point." },
+    { "score": 3, "name": "A real example, but general", "text": "Something really happened, but the listener cannot tell exactly what you did, what changed, or why it matters for this job." },
+    { "score": 5, "name": "Clear evidence", "text": "One real situation, what you did in order, a result with a concrete detail, and a last line that links it to this job. Then you stop." }
+  ],
+  "questions": {
+    "Q1": {
+      "name": "Can you do it?",
+      "listens": "Proof that you have, or can quickly learn, a skill this job needs.",
+      "example": "Tell me about something you learned to do on your own.",
+      "speaker": "A fresher applying for an IT support role",
+      "answers": {
+        "1": "I am a quick learner. I can learn anything if I put my mind to it. I have learned many things on my own, like computers and software.",
+        "3": "I learned Linux on my own. I watched some videos and practised on my laptop. It took some time, but I learned it, and now I can use Linux.",
+        "5": "Last year I taught myself to set up a small network at home. I bought a second-hand router and a switch, connected two old PCs, and gave each one a fixed IP address. At first the two PCs could not see each other. I checked the settings line by line, found one address typed wrongly, fixed it, and wrote down every step. Now I can set up and test a small network in about an hour. Your advert asks for basic networking, and this is how I learned it."
+      },
+      "separates": "The first answer only claims. The second names something real, but not what he can now do. The third shows the steps, the problem, the fix, the result and the link to this job."
+    },
+    "Q2": {
+      "name": "Will you do it?",
+      "listens": "Proof that you follow through. You keep going when it gets hard, you own your mistakes, and you have already acted on your reasons for wanting this job.",
+      "example": "Tell me about a time you kept going when something got hard.",
+      "speaker": "A career switcher from retail, applying for a data centre technician role",
+      "answers": {
+        "1": "I never give up. I am very hardworking and sincere. Whatever work you give me, I will complete it.",
+        "3": "When I was working in a shop, I started a networking course. It was very hard to manage both, but I didn't give up, and I completed the course.",
+        "5": "Last year I worked full-time in a mobile phone shop and studied networking in the evenings. After two months I failed my first practice test, and I nearly stopped. Instead I changed my plan: one hour every morning before work, and Sunday afternoons for hands-on practice. I wrote down every session in a notebook, so I couldn't fool myself. Four months later I passed the course exam. I know this role runs on shifts, and I've shown myself I can keep a routine going when it's hard."
+      },
+      "separates": "The first answer is promises. The second is a real situation, but we don't hear what made it hard or what he did about it. The third shows the setback, the change he made, the proof that he kept to it, the result, and why it matters for this job.",
+      "future": {
+        "1": "\"I want to be in a good position in a reputed company.\"",
+        "3": "You name a goal, but nothing you are doing about it.",
+        "5": "A clear goal, what you are already doing towards it, and how this job is the next step."
+      }
+    },
+    "Q3": {
+      "name": "Can we work with you?",
+      "listens": "Proof that people find you easy and safe to work with. You listen, you see the other person's side, you stay respectful, you share the credit, and you take feedback.",
+      "example": "Tell me about a time you helped someone in your team.",
+      "speaker": "A fresher applying for an IT support role",
+      "answers": {
+        "1": "I am a team player. I always help everyone. In my project, the others didn't do their part properly, so I had to do most of the work myself.",
+        "3": "In my final-year project, one of my friends was struggling with the coding part. I helped him, and we finished the project on time.",
+        "5": "In our final-year project, one teammate went quiet in meetings and his part was falling behind. I asked him privately what was blocking him. He was stuck on the database part and didn't want to say so in front of everyone. We sat together for two evenings, and I showed him how I test my queries. He finished his part himself, and in the review he explained it better than I could have. Since then I ask early and in private, instead of taking the work over. I'd work the same way in a support team."
+      },
+      "separates": "The first answer claims teamwork and then blames the team, which is worse than saying nothing. The second is kind but gives no detail. The third shows how he understood the other person's side, what he did, that the teammate did the work, and what the speaker learned."
+    }
+  },
+  "all": { "name": "All three questions", "listens": "One answer that gives evidence for all three: you can do it, you will do it, and they can work with you." }
+}
