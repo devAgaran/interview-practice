@@ -249,7 +249,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 .questions a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; padding: 11px 0; text-decoration: none; line-height: 1.32; font-size: 17.5px; } .questions small { display: block; margin-top: 2px; } .questions .icon { color: var(--quiet); }
 
 /* ---------- topics ---------- */
-.topic-list a { display: grid; gap: 6px; padding: 18px 0; border-top: 2px solid var(--text); border-bottom: 1px solid var(--rule); text-decoration: none; }
+.topic-list h3 { font-size: 19px; line-height: 1.25; font-weight: 650; font-stretch: 94%; } .topic-list li + li a { border-top-width: 0; } .topic-list a { display: grid; gap: 6px; padding: 18px 0; border-top: 2px solid var(--text); border-bottom: 1px solid var(--rule); text-decoration: none; }
 .fold { border-top: 1px solid var(--rule); } .folds { margin-top: 8px; } .fold:last-child { border-bottom: 1px solid var(--rule); }
 .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 10px 0; font-size: 18.5px; line-height: 1.25; font-weight: 600; } .fold > summary .icon { transition: transform .18s; } .fold[open] > summary .icon { transform: rotate(45deg); }
 .fold > .prose { padding: 4px 0 26px; }
@@ -268,7 +268,7 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 }
 .left { margin-left: auto; font-feature-settings: "tnum"; color: var(--quiet); }
 .drill-step { padding-top: env(safe-area-inset-top); min-height: 100svh; align-content: start; }
-.endings { display: grid; gap: 10px; } .ending { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; } .ending + .ending { margin-top: 10px; }
+.endings { display: grid; gap: 10px; } .ending { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; } .ending + .ending { margin-top: 10px; } .ending.alone { grid-template-columns: minmax(0, 1fr); }
 input[type="text"] { width: 100%; min-height: 50px; padding: 10px 12px; border: 1.5px solid var(--text); border-radius: 6px; background: var(--paper); font-size: 17px; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--text); overflow: hidden; margin-bottom: 18px; } .switch label { position: relative; } .switch span { display: grid; place-items: center; text-align: center; min-height: 54px; padding: 8px; font-size: 15.5px; line-height: 1.2; font-weight: 500; } .switch input:checked + span { background: var(--ink); color: var(--paper); }
 .phrases { margin-bottom: 20px; } .phrases legend { font-size: 18px; } .phrases label { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; padding: 11px 0; min-height: 50px; border-top: 1px solid var(--rule); line-height: 1.35; cursor: pointer; }

@@ -12,11 +12,13 @@ const curlAll = (x, key) => typeof x === 'string' ? (key === 'src' || key === 'i
 
 export const content = {};
 export async function loadContent() {
-  const [bank, baseline, rubric, ladder, lines] = await Promise.all(['questions', 'baseline', 'rubric', 'ladder', 'daily-lines'].map(n => file(`content/${n}.json`, 'json')));
-  Object.assign(content, curlAll({ bank, baseline, rubric, ladder, lines: lines.lines }), { topics: [{ id: '3.1', file: 'content/topics/3.1-tell-me-about-yourself.md' }] });
+  const [bank, baseline, rubric, ladder, lines, topics] = await Promise.all(['questions', 'baseline', 'rubric', 'ladder', 'daily-lines', 'topics'].map(n => file(`content/${n}.json`, 'json')));
+  Object.assign(content, curlAll({ bank, baseline, rubric, ladder, lines: lines.lines, topics: topics.topics, coming: topics.next }));
 }
 
-export const tagName = tag => tag === 'All' ? content.rubric.all.name : content.rubric.questions[tag].name;
+export const tagName = tag => (tag === 'All' ? content.rubric.all : tag === 'Root' ? content.rubric.root : content.rubric.questions[tag]).name;
+export const findTopic = id => content.topics.find(t => t.id === id);
+export const topicLink = id => `#topic-${id.replaceAll('.', '-')}`;
 export const findQuestion = id => content.bank.questions.find(q => q.id === id) || content.baseline.questions.find(q => q.id === id);
 
 /** The fields at the top of a topic file. Only the simple forms the topic files use. */
@@ -29,14 +31,16 @@ function fields(text) {
   return out;
 }
 
-const cache = new Map();
-export async function loadTopic(id) {
-  if (cache.has(id)) return cache.get(id);
-  const text = await file(content.topics.find(t => t.id === id).file, 'text');
+/** One topic file: the fields at the top, then its sections. Straight quotes in the file become proper ones. */
+export function parseTopic(text) {
   const [, head, raw] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/), body = curl(raw);
   const sections = body.split(/^## /m).slice(1).map(part => { const cut = part.indexOf('\n'); return { title: part.slice(0, cut).trim(), text: part.slice(cut + 1).trim() }; });
-  const topic = { ...fields(head), sections, section: t => sections.find(x => x.title.startsWith(t)) };
-  cache.set(id, topic); return topic;
+  return { ...curlAll(fields(head)), sections, section: t => sections.find(x => x.title.startsWith(t)) };
+}
+const cache = new Map();
+export async function loadTopic(id) {
+  if (!cache.has(id)) cache.set(id, parseTopic(await file(`content/topics/${findTopic(id).file}`, 'text')));
+  return cache.get(id);
 }
 
 /** Markdown from our own content files to HTML. Wide tables become stacked rows on a phone. */
@@ -56,19 +60,19 @@ export function blanks(text) {
   const out = []; text.split('…').forEach((x, i) => { if (i) { const b = document.createElement('span'); b.className = 'blank'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'blank'); out.push(b); } if (x) out.push(x); }); return out;
 }
 
-/** Three phrases for each part, read from the "Phrases to borrow" section: ### who, **part**, - phrase. */
+/** Three phrases for each part, read from the "Phrases to borrow" section: ### who (left out when the phrases suit everyone), **part**, - phrase. */
 export function phraseBank(topic) {
   const out = []; let who, part;
   for (const line of (topic.section('Phrases')?.text || '').split('\n')) {
     let m; if ((m = line.match(/^### (.+)/))) { who = { name: m[1], parts: [] }; out.push(who); part = null; }
-    else if (who && (m = line.match(/^\*\*(.+?)\*\*$/))) { part = { name: m[1], phrases: [] }; who.parts.push(part); }
+    else if ((m = line.match(/^\*\*(.+?)\*\*$/))) { if (!who) { who = { name: null, parts: [] }; out.push(who); } part = { name: m[1], phrases: [] }; who.parts.push(part); }
     else if (part && (m = line.match(/^- (.+)/))) part.phrases.push(m[1]);
     else if (/^\*\*Is it/.test(line)) break;
   }
   return out;
 }
 
-/** The numbered steps of a topic's drill: minutes, name and what to do. */
+/** The numbered steps of a topic's drill: what kind of step it is (from `steps` at the top of the file), minutes, name and what to do. */
 export function drillSteps(topic) {
-  return [...topic.section('Drill').text.matchAll(/^\d+\. \*\*(\d+) minutes?\. (.+?)\*\* (.+)$/gm)].map(m => ({ minutes: +m[1], name: m[2].replace(/\.$/, ''), text: m[3] }));
+  return [...topic.section('Drill').text.matchAll(/^\d+\. \*\*(\d+) minutes?\. (.+?)\*\* (.+)$/gm)].map((m, i) => ({ kind: topic.steps[i], minutes: +m[1], name: m[2].replace(/\.$/, ''), text: m[3] }));
 }

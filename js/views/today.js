@@ -1,6 +1,6 @@
 // Home: the tree above ground, today's question below it.
 import { h, icon, clock, plural, niceDate, bigness } from '../ui.js';
-import { content, tagName } from '../content.js';
+import { content, tagName, topicLink } from '../content.js';
 import { state } from '../store.js';
 import { localDay, addDays, todaysQuestion, doneToday, practiceDays, lineFor, pool, counts, TAGS } from '../rules.js';
 import { tree } from '../tree.js';
@@ -25,7 +25,7 @@ export async function today() {
   const day = localDay(), mine = pool(content.bank, state.me), n = counts(state.sessions), q = todaysQuestion(content.bank, state, day), done = doneToday(state, day), days = practiceDays(state);
   const said = tag => mine.filter(x => x.tag === tag && n[x.id]).length, of = tag => mine.filter(x => x.tag === tag).length, total = mine.filter(x => n[x.id]).length;
   const t = tree({ questions: mine, sessions: state.sessions, day, label: `The trust tree. ${total} of ${mine.length} questions answered aloud so far.` });
-  const run = state.baselines[0], next = content.topics[0];
+  const run = state.baselines[0], next = content.topics.find(x => !state.sessions.some(y => y.kind === 'topic' && y.topic === x.id)) || content.topics.at(-1);   // the first topic whose drill is not done yet
   const el = h('div', { class: 'home' },
     h('div', { class: 'land' },
       h('header', { class: 'home-bar' }, h('span', { class: 'site' }, 'Interview Practice'), days > 0 && h('a', { href: '#progress' }, plural(days, 'day'), ' practised')),
@@ -42,7 +42,7 @@ export async function today() {
         h('p', {}, run ? 'Pick up where you stopped.' : 'Answer six questions once now and once on day 30, and hear the change. Do it before you practise much. It takes about 20 minutes.'),
         h('a', { class: 'btn quiet', href: '#baseline' }, run ? 'Go on with day 1' : 'Record day 1')),
       run?.finished && h('section', {}, h('h2', {}, `Day 30 is ${niceDate(addDays(localDay(new Date(run.started)), 30), true)}`), h('p', {}, 'You answer the same six questions again on that day. Until then, don’t practise them.'), h('a', { class: 'btn quiet', href: '#baseline' }, 'See your day 1 scores')),
-      h('section', {}, h('h2', {}, 'Learn one answer properly'), h('p', {}, '“Tell me about yourself” opens most interviews. The topic gives you a method, ready phrases and a nine-minute drill.'), h('a', { class: 'btn quiet', href: `#topic-${next.id.replace('.', '-')}` }, 'Open the topic')),
+      h('section', {}, h('h2', {}, 'Learn one topic properly'), h('p', {}, h('b', {}, next.title), h('br'), next.summary, ` The drill takes ${next.minutes} minutes.`), h('a', { class: 'btn quiet', href: topicLink(next.id) }, 'Open the topic')),
       h('section', { class: 'explain' }, h('h2', {}, 'What the tree means'),
         h('p', {}, 'Every interviewer is deciding one thing: can I trust this person? That is the trunk. It splits into three questions, and every answer you give is evidence for one of them. The root is seeing it from their side.'),
         h('p', {}, 'Each shoot is a question. It opens when you have answered aloud. New shoots are copper, like a mango tree’s, and turn green after a week.'),

@@ -10,7 +10,7 @@ There is no account. Recordings, scores and notes stay in the browser and are ne
 
 | Folder or file | What it holds |
 |---|---|
-| `content/` | Every question, topic, score example and daily line. Change the words here, not in the code. |
+| `content/` | Every question, topic, score example and daily line. Change the words here, not in the code. `topics.json` lists the topics. |
 | `js/views/` | One file for each page |
 | `js/rules.js` | The rules: which question comes next, when the ladder moves, how scores add up |
 | `js/recorder.js`, `js/player.js`, `js/wave.js` | Recording and playing back |
@@ -26,7 +26,34 @@ There is no build step. The files in this repo are the site.
 
 **Add a question:** add a line to `content/questions.json`. Give it a new `id`, one `tag` (`Q1`, `Q2`, `Q3` or `All`) and a `field` (`any`, or one from the list at the top). The daily drill follows the order in the file.
 
-**Add a topic:** copy the shape of `content/topics/3.1-tell-me-about-yourself.md`, keeping the fields at the top and the same section names. Then add it to the `topics` list in `js/content.js` and to `FILES` in `sw.js`.
+**Add a topic:** no code changes. Use `content/topics/3.1-tell-me-about-yourself.md` as the model.
+
+1. Write `content/topics/<id>-<short-name>.md`. The fields at the top:
+
+   | Field | What it is |
+   |---|---|
+   | `id`, `title`, `summary`, `minutes` | The number in the outline, the title, one or two short sentences, the length of the drill |
+   | `tag` | `Q1`, `Q2`, `Q3`, `All` or `Root` |
+   | `area` | The heading it goes under on the Topics page, such as `HR round` or `Under pressure` |
+   | `field` | `any`, or the id of a field in `content/questions.json` |
+   | `ask` | The id of the question the drill asks, or `any` for one the user has answered least |
+   | `steps` | One kind of step for each numbered line of the Drill section, in order |
+   | `write`, `pick` | Only for a `write` step: the start of the sentence to finish, and, if wanted, how to choose the best ending |
+
+   | Kind of step | What happens |
+   |---|---|
+   | `do` | The user reads the line and does it, with a timer |
+   | `write` | The user finishes one sentence three times |
+   | `phrases` | The user chooses one phrase for each part, from "Phrases to borrow" |
+   | `take` | One spoken take, not recorded, with the chosen phrases on the screen |
+   | `takes` | Two takes: one not recorded and without the phrases, then one recorded |
+   | `record` | One recorded take |
+   | `listen` | Playing back the recorded take, with the three self-checks |
+
+   At most three spoken takes in all. The sections, with these headings: What the interviewer is trying to find out; The method; Phrases to borrow (only for a spoken answer: three phrases for each part, and one group or two); A weak answer and a strong answer; Common mistakes; Drill (numbered lines like `1. **2 minutes. Name.** What to do.`, then `**Stop here.**`, and `**Tomorrow:**` if useful); Self-check (three questions); Connected topics; Go deeper (if needed); Sources (with links).
+2. Add it to `content/topics.json`, with the same title, summary, minutes, tag and area, and the date in `added`. Change `next` to what comes after it.
+3. Add the questions it answers to `content/questions.json`, each with an `approach`. Questions already there get their `approach` now.
+4. Add the file to `FILES` in `sw.js`.
 
 **Add a daily line:** add it to `content/daily-lines.json` with a page where the wording can be checked.
 

@@ -48,5 +48,6 @@
       "separates": "The first answer claims teamwork and then blames the team, which is worse than saying nothing. The second is kind but gives no detail. The third shows how he understood the other person's side, what he did, that the teammate did the work, and what the speaker learned."
     }
   },
-  "all": { "name": "All three questions", "listens": "One answer that gives evidence for all three: you can do it, you will do it, and they can work with you." }
+  "root": { "name": "The root: seeing it from their side" },
+ "all": { "name": "All three questions", "listens": "One answer that gives evidence for all three: you can do it, you will do it, and they can work with you." }
 }

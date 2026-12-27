@@ -1,0 +1,16 @@
+{
+ "about": "The topics on the site, in the order they are shown. title, summary, minutes, tag and area repeat the fields at the top of each topic file; the tests check that they match. added: the day it went live. next: what is being written now, in a few words, or empty.",
+ "next": "speaking under pressure in a second language",
+ "topics": [
+  {
+   "id": "3.1",
+   "file": "3.1-tell-me-about-yourself.md",
+   "title": "Tell me about yourself",
+   "summary": "Say who you are now, give one piece of proof, and say why this job. Take 45 to 90 seconds. Then stop.",
+   "minutes": 9,
+   "tag": "All",
+   "area": "HR round",
+   "added": "2026-12-27"
+  }
+ ]
+}

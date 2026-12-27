@@ -1,7 +1,7 @@
 // The daily two-minute drill, and practice on one chosen question. Both end the same way:
 // listen once, answer three checks, see the shoot come out on the tree.
 import { h, icon, clock, plural, saveFile, fileSafe, times, say } from '../ui.js';
-import { content, findQuestion, tagName } from '../content.js';
+import { content, findQuestion, findTopic, topicLink, tagName } from '../content.js';
 import { state, update, newId, recordings, protect, canSave } from '../store.js';
 import { localDay, todaysQuestion, practiceDays, ladderAdvice, pool, counts } from '../rules.js';
 import { extension } from '../recorder.js';
@@ -89,7 +89,7 @@ function review(root, c) {
     h('h2', {}, 'Now be honest'),
     yesNo(CHECKS.daily, session.checks, checks => touch(session, { checks: [...checks] })),
     score,
-    q.approach && h('p', { class: 'approach' }, h('b', {}, 'What a good answer does: '), q.approach, ' ', q.topic === '3.1' && h('a', { href: '#topic-3-1' }, 'See the method')),
+    q.approach && h('p', { class: 'approach' }, h('b', {}, 'What a good answer does: '), q.approach, ' ', findTopic(q.topic) && h('a', { href: topicLink(q.topic) }, 'See the method')),
     h('button', { type: 'button', class: 'btn big', onclick: finish }, 'Finish')));
   root.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0);
 }

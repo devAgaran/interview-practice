@@ -50,7 +50,7 @@ export function speakFlow(root, o) {
     put('ready', 'sky', bar(h('span', { class: 'phase-title' }, o.title), closeButton()),
       h('div', { class: 'phase-mid' }, heading(),
         !o.plain && h('p', { class: 'behind' }, h('span', {}, 'What they are really asking'), realQuestion(o.question)),
-        o.openers && h('div', { class: 'openers' }, h('h2', {}, 'Your three starts'), h('ol', {}, o.openers.map(x => h('li', {}, blanks(x))))),
+        o.openers && h('div', { class: 'openers' }, h('h2', {}, 'Your phrases'), h('ol', {}, o.openers.map(x => h('li', {}, blanks(x))))),
         o.note && h('p', { class: 'note' }, o.note)),
       h('div', { class: 'phase-end' }, problem && problemBox(problem), o.stepNote && h('p', { class: 'step-note' }, o.stepNote), !problem && choice, !problem && start, !problem && foot));
   }
