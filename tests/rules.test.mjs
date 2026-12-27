@@ -33,6 +33,9 @@ test('day 1 totals, and no lowest question when all three are equal', () => {
   const t = R.baselineTotals(day1.questions, run([3, 5, 2, 1, 3, 4])); assert.deepEqual(t.by, { Q1: 4, Q2: 1.5, Q3: 3.5 }); assert.deepEqual([t.yes, t.checked, t.restarts], [12, 18, 6]); assert.deepEqual(t.lowest, ['Q2']);
   assert.deepEqual(R.baselineTotals(day1.questions, run([3, 3, 3, 3, 3, 3])).lowest, []);
 });
+test('0.10 comes after 0.9, and a version is never later than itself', () => {
+  assert.ok(R.laterVersion('0.10', '0.9')); assert.ok(R.laterVersion('1.0', '0.12')); assert.ok(!R.laterVersion('0.2', '0.2')); assert.ok(!R.laterVersion('0.2', '0.10')); assert.ok(R.laterVersion('0.2.1', '0.2'));
+});
 test('joining two saved copies loses nothing and doubles nothing', () => {
   const a = blank(), b = blank(), shared = say('S1', '2026-12-01'); a.sessions = [shared, say('S2', '2026-12-03')]; b.sessions = [{ ...shared, score: 4, edited: '2026-12-02T08:00:00.000Z' }, say('S3', '2026-12-02')]; b.me = { switching: true, fields: ['data-centre'] };
   const m = R.mergeStates(a, b); assert.deepEqual(m.sessions.map(x => x.q), ['S1', 'S3', 'S2']); assert.equal(m.sessions[0].score, 4); assert.equal(m.me.switching, true); assert.deepEqual(R.mergeStates(m, b).sessions.length, 3);

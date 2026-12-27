@@ -91,6 +91,13 @@ export function baselineTotals(questions, run) {
   return { by, yes: yesCount, checked, restarts, lowest: lowest.length === known.length && known.length > 1 ? [] : lowest };
 }
 
+/** Is version a later than version b? 0.10 comes after 0.9. */
+export function laterVersion(a, b) {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+
 /** Join two saved copies. Nothing is lost: answers are matched by id, and the newer version of each wins. */
 export function mergeStates(mine, theirs) {
   const byId = new Map();

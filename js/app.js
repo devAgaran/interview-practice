@@ -2,6 +2,8 @@
 import { h } from './ui.js';
 import { load } from './store.js';
 import { loadContent } from './content.js';
+import { localDay, laterVersion } from './rules.js';
+import { VERSION } from './version.js';
 import { setGround, setGuard, getGuard, tabs } from './shell.js';
 import { today } from './views/today.js';
 import { daily, askOne } from './views/drill.js';
@@ -15,11 +17,11 @@ const ROUTES = [[/^(?:today)?$/, today], [/^practise(?:-(q[123]))?$/, practise],
   // These four fill the screen themselves and change it as they go.
   [/^drill$/, daily, true], [/^ask-([\w-]+)$/, askOne, true], [/^topic-(\d+-\d+)-drill$/, topicDrill, true], [/^baseline$/, baseline, true]];
 
-const root = document.getElementById('app'); let leave = null, here = null, turn = 0;
+const root = document.getElementById('app'); let leave = null, here = null, turn = 0, day = localDay();
 const name = () => decodeURIComponent(location.hash.slice(1));
 
 async function show() {
-  const to = name(), mine = ++turn; try { leave?.(); } catch (e) { console.error(e); } leave = null; setGuard(null); here = to;   // tidying up the old page must never block the new one
+  const to = name(), mine = ++turn; try { leave?.(); } catch (e) { console.error(e); } leave = null; setGuard(null); here = to; day = localDay();   // tidying up the old page must never block the new one
   const [match, view, fills] = ROUTES.map(([r, v, full]) => [to.match(r), v, full]).find(([m]) => m) || [[''], today];
   const main = h('main', { id: 'main' });
   try {
@@ -55,5 +57,28 @@ async function start() {
 }
 start();
 
-try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { /* not offered here; the site works without it */ }); }
-catch { /* some frames refuse even the question */ }
+// ---------- left open for hours or days ----------
+// An installed site is often never closed. When it comes back to the front it must show the right day, and move to a newer
+// version by itself. Only on the main pages: never in the middle of a drill, a recording or a question.
+const LOOK_AGAIN = 30 * 60e3; let looked = Date.now();
+const idle = () => !getGuard() && root.classList.contains('with-tabs') && !document.querySelector('dialog[open]') && ![...document.querySelectorAll('audio, video')].some(m => !m.paused);
+const offline = () => { try { return navigator.serviceWorker || null; } catch { return null; } };   // some frames refuse even the question
+
+async function renew() {
+  try { const v = (await (await fetch('js/version.js')).text()).match(/VERSION = '([\d.]+)'/)?.[1]; if (v && laterVersion(v, VERSION) && idle()) location.reload(); } catch { /* no connection: next time */ }
+}
+function newDay() { if (localDay() !== day && /^(today)?$/.test(here) && idle()) show(); }
+async function back() {
+  if (document.visibilityState !== 'visible') return;
+  newDay();
+  if (Date.now() - looked < LOOK_AGAIN) return; looked = Date.now();
+  const reg = await offline()?.getRegistration().catch(() => null);
+  if (reg) await reg.update().catch(() => {}); else await renew();   // a new version announces itself through controllerchange, below
+}
+document.addEventListener('visibilitychange', back); addEventListener('pageshow', e => { if (e.persisted) back(); });
+setInterval(() => { if (document.visibilityState === 'visible') newDay(); }, 60e3);
+
+if (offline() && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  offline().addEventListener('controllerchange', renew);
+  offline().register('sw.js').catch(() => { /* not offered here; the site works without it */ });
+}

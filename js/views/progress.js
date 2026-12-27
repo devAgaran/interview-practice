@@ -48,7 +48,7 @@ export async function progress() {
   const list = h('div', { class: 'log' }, all.slice(0, 12).map(entry)), more = all.length > 12 && h('button', { type: 'button', class: 'btn quiet', onclick: e => { list.append(...all.slice(12).map(entry)); e.target.remove(); } }, `Show ${all.length - 12} older`);
 
   const message = h('p', { class: 'fine', role: 'status' });
-  const load = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', id: 'load', onchange: async e => {
+  const load = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', id: 'load', tabindex: -1, 'aria-hidden': 'true', onchange: async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return; const x = readExport(await f.text());
     if (!x) { message.textContent = 'That is not a copy saved by this site. Look for a file named interview-practice, ending in .json.'; return; }
     const extra = x.sessions.filter(a => !state.sessions.some(b => b.id === a.id)).length;
@@ -73,7 +73,7 @@ export async function progress() {
       brave && h('p', { class: 'note' }, 'You are using Brave. In Shields, keep “Forget me when I close this site” off, or your progress is wiped each time.'),
       installPart(),
       h('button', { type: 'button', class: 'link danger', onclick: async () => { if (await ask({ title: 'Erase everything?', text: 'Every score, note and recording in this browser is deleted. This cannot be undone.', choices: [{ label: 'Keep it all', value: '', main: true }, { label: 'Erase', value: 'yes' }] })) { await eraseAll(); location.hash = 'today'; dispatchEvent(new Event('progress-changed')); } } }, 'Erase everything')),
-    h('p', { class: 'fine version' }, `Version ${VERSION}, ${VERSION_DATE}. `, h('a', { href: '#about' }, 'About this site'))), ground: 'sheet', tab: 'progress' };
+    h('p', { class: 'fine version' }, `Version ${VERSION}, ${VERSION_DATE}. New versions arrive by themselves. `, h('a', { href: '#about' }, 'About this site'))), ground: 'sheet', tab: 'progress' };
 }
 
 let offer = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; dispatchEvent(new Event('can-install')); });

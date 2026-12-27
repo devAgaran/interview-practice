@@ -1,7 +1,7 @@
 // Keeps a copy of the site on the phone, so the daily drill works with no connection.
 // The network always comes first, so a new version is never hidden behind an old copy.
 // When you publish: raise the number here and in js/version.js.
-const CACHE = 'interview-practice-0.1';
+const CACHE = 'interview-practice-0.2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'fonts/anek-latin.woff2', 'fonts/tiro-tamil.woff2',
@@ -19,23 +19,26 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 
-self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith('interview-practice-') && k !== CACHE) await caches.delete(k);
-  await self.clients.claim();
-})()));
+const removeOld = async () => { for (const k of await caches.keys()) if (k.startsWith('interview-practice-') && k !== CACHE) await caches.delete(k); };
+self.addEventListener('activate', e => e.waitUntil((async () => { await removeOld(); await self.clients.claim(); })()));
+
+// On a train the phone often shows a signal but gets no data. The first file waits three seconds to find that out.
+// After that every file comes from the saved copy at once, until something gets through again.
+const WAIT = 3000, REST = 20000;
+let dead = 0;
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
+  let stored = null;
+  const fresh = fetch(e.request, { cache: 'no-cache' }).then(r => { dead = 0; if (r.ok) { const copy = r.clone(); stored = caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; });
+  e.waitUntil(fresh.then(() => stored, () => {}));   // an answer that comes late is still kept for next time
   e.respondWith((async () => {
-    const c = await caches.open(CACHE), saved = () => c.match(e.request, { ignoreSearch: true });
-    try {
-      // On a very slow connection, show the saved copy after four seconds and let the fresh one arrive for next time.
-      const fresh = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; });
-      const slow = new Promise(ok => setTimeout(async () => ok(await saved()), 4000));
-      return await Promise.race([fresh, slow.then(r => r || fresh)]);
-    } catch {
-      return await saved() || (e.request.mode === 'navigate' ? await c.match('index.html') : null) || Response.error();
-    }
+    const c = await caches.open(CACHE), saved = await c.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' ? await c.match('index.html') : undefined);
+    if (!saved) return fresh;
+    if (Date.now() < dead) return saved;
+    try { const r = await Promise.race([fresh, new Promise(ok => setTimeout(ok, WAIT))]); if (r) return r; } catch { /* no connection */ }
+    dead = Date.now() + REST;
+    return saved;
   })());
 });

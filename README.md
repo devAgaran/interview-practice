@@ -36,6 +36,8 @@ There is no build step. The files in this repo are the site.
 2. Run `node --test` (Node 22 or newer). It fails if the numbers differ, or if a new file is missing from the offline list.
 3. Merge to `main`. GitHub Pages publishes it.
 
+Phones pick up a new version by themselves, usually within ten minutes. They notice it by the version number, so do not skip step 1.
+
 **Try it on a computer:** run `python3 -m http.server` in this folder and open http://localhost:8000. Browsers allow the microphone on `localhost` and on `https` addresses only.
 
 ## Rules
