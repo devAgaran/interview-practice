@@ -1,6 +1,6 @@
 // The daily two-minute drill, and practice on one chosen question. Both end the same way:
 // listen once, answer three checks, see the shoot come out on the tree.
-import { h, icon, clock, saveFile, fileSafe, times, say } from '../ui.js';
+import { h, icon, clock, plural, saveFile, fileSafe, times, say } from '../ui.js';
 import { content, findQuestion, tagName } from '../content.js';
 import { state, update, newId, recordings, protect, canSave } from '../store.js';
 import { localDay, todaysQuestion, practiceDays, ladderAdvice, pool, counts } from '../rules.js';
@@ -105,13 +105,13 @@ function done(root, c) {
   const move = to && h('div', { class: 'note move' }, h('p', {}, advice === 'up' ? `Two steady answers in a row. Ready for step ${to.step}: ${to.name.toLowerCase()}?` : `That one was rough. Go back to step ${to.step} for a while?`),
     h('div', { class: 'pair' }, h('button', { type: 'button', class: 'btn', onclick: e => { update(st => { st.step = to.step; st.stepSince = new Date().toISOString(); }); e.target.closest('.move').replaceChildren(h('p', {}, `You are on step ${to.step} now.`)); } }, advice === 'up' ? 'Move up' : 'Go back a step'), h('button', { type: 'button', class: 'btn quiet', onclick: e => e.target.closest('.move').remove() }, 'Stay here')));
   root.replaceChildren(h('div', { class: 'done' },
-    h('div', { class: 'land' }, h('h1', { tabindex: -1 }, first ? `Day ${days}` : 'Saved'),
+    h('div', { class: 'land' }, h('h1', { tabindex: -1, class: first ? 'days' : null }, first ? [h('b', {}, String(days)), ' ', h('span', {}, days === 1 ? 'day practised' : 'days practised')] : 'Saved'),
       h('p', { class: 'done-line' }, isNew ? (q.tag === 'All' ? 'A new shoot on the trunk. This question asks for all three kinds of trust.' : `A new shoot on “${tagName(q.tag)}”`) : `You have answered this one ${times(said)} now.`), t.svg),
     h('div', { class: 'done-end' }, move,
       h('a', { class: `btn big${move ? ' quiet' : ''}`, href: kind === 'practice' ? '#practise' : '#today' }, kind === 'practice' ? 'Choose another question' : 'Back to today'),
       kind === 'daily' && h('button', { type: 'button', class: 'btn quiet', onclick: () => scoreLater(root, c) }, 'Score this answer against examples'),
       rec && downloadButton(rec, q))));
-  root.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); say(`${first ? `Day ${days}.` : ''} Saved.`);
+  root.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); say(`${first ? `${plural(days, 'day')} practised.` : ''} Saved.`);
   if (isNew) setTimeout(() => growShoot(t, q.id), 350);
 }
 
