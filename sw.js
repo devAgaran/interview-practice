@@ -1,7 +1,7 @@
 // Keeps a copy of the site on the phone, so the daily drill works with no connection.
 // The network always comes first, so a new version is never hidden behind an old copy.
 // When you publish: raise the number here and in js/version.js.
-const CACHE = 'interview-practice-0.2';
+const CACHE = 'interview-practice-0.2.1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'fonts/anek-latin.woff2', 'fonts/tiro-tamil.woff2',
