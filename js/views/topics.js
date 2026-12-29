@@ -26,9 +26,9 @@ const withBlanks = box => { for (const li of box.querySelectorAll('li')) if (li.
 
 /** "**2.3 Your story bank:** why it helps" becomes a link once topic 2.3 is on the site. */
 function connected(text) {
-  let waiting = false;
-  const items = text.split('\n').map(x => x.match(/^- \*\*(\d+\.\d+) (.+?):?\*\*:? ?(.*)$/)).filter(Boolean).map(([, id, name, why]) => { const live = findTopic(id); waiting ||= !live; return h('li', {}, live ? h('a', { href: topicLink(id) }, h('strong', {}, name)) : h('strong', {}, name), why && `: ${why}`); });
-  return [h('div', { class: 'prose' }, h('ul', {}, items)), waiting && h('p', { class: 'fine' }, items.length > 1 ? 'The ones without a link are being written.' : 'It is being written.')];
+  let waiting = 0;
+  const items = text.split('\n').map(x => x.match(/^- \*\*(\d+\.\d+) (.+?):?\*\*:? ?(.*)$/)).filter(Boolean).map(([, id, name, why]) => { const live = findTopic(id); if (!live) waiting++; return h('li', {}, live ? h('a', { href: topicLink(id) }, h('strong', {}, name)) : h('strong', {}, name), why && `: ${why}`); });
+  return [h('div', { class: 'prose' }, h('ul', {}, items)), waiting > 0 && h('p', { class: 'fine' }, waiting < items.length ? 'The ones without a link are being written.' : waiting > 1 ? 'These are being written.' : 'It is being written.')];
 }
 
 export async function topic({ params }) {
