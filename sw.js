@@ -1,7 +1,7 @@
 // Keeps a copy of the site on the phone, so the daily drill works with no connection.
 // The network always comes first, so a new version is never hidden behind an old copy.
 // When you publish: raise the number here and in js/version.js.
-const CACHE = 'interview-practice-0.3';
+const CACHE = 'interview-practice-0.4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'fonts/anek-latin.woff2', 'fonts/tiro-tamil.woff2',
@@ -10,7 +10,7 @@ const FILES = [
   'js/vendor/marked.esm.js',
   'js/views/about.js', 'js/views/baseline.js', 'js/views/drill.js', 'js/views/marking.js', 'js/views/practise.js', 'js/views/progress.js', 'js/views/speak.js', 'js/views/today.js', 'js/views/topics.js',
   'content/questions.json', 'content/baseline.json', 'content/rubric.json', 'content/ladder.json', 'content/daily-lines.json', 'content/topics.json',
-  'content/topics/3.1-tell-me-about-yourself.md',
+  'content/topics/3.1-tell-me-about-yourself.md', 'content/topics/12.8-speaking-in-a-second-language.md',
 ];
 
 self.addEventListener('install', e => e.waitUntil((async () => {

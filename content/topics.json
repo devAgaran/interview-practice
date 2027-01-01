@@ -1,6 +1,6 @@
 {
  "about": "The topics on the site, in the order they are shown. title, summary, minutes, tag and area repeat the fields at the top of each topic file; the tests check that they match. added: the day it went live. next: what is being written now, in a few words, or empty.",
- "next": "speaking under pressure in a second language",
+ "next": "hesitation and stumbling, and what helps",
  "topics": [
   {
    "id": "3.1",
@@ -11,6 +11,16 @@
    "tag": "All",
    "area": "HR round",
    "added": "2026-12-27"
+  },
+  {
+   "id": "12.8",
+   "file": "12.8-speaking-in-a-second-language.md",
+   "title": "Speaking under pressure in a second language",
+   "summary": "Find the idea in any language. Say it in short English sentences, with phrases you have practised aloud. If a word won't come, go around it.",
+   "minutes": 9,
+   "tag": "All",
+   "area": "Under pressure",
+   "added": "2027-01-01"
   }
  ]
 }
