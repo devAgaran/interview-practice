@@ -24,7 +24,7 @@ There is no build step. The files in this repo are the site.
 
 ## Change something
 
-**Add a question:** add a line to `content/questions.json`. Give it a new `id`, one `tag` (`Q1`, `Q2`, `Q3` or `All`) and a `field` (`any`, or one from the list at the top). The daily drill follows the order in the file.
+**Add a question:** add a line to `content/questions.json`. Give it a new `id`, one `tag` (`Q1`, `Q2`, `Q3` or `All`) and a `field` (`any`, or one from the list at the top). The daily drill follows the order in the file. The tree has room for five shoots for `All`, five for `Q1`, six for `Q2` and five for `Q3`. A question beyond that works everywhere, but gets no shoot.
 
 **Add a topic:** no code changes. Use `content/topics/3.1-tell-me-about-yourself.md` as the model.
 

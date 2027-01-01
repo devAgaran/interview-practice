@@ -99,20 +99,22 @@ export const lengthLine = (sec, [from, to]) => h('p', { class: 'length' }, `You 
 function done(root, c) {
   const { kind, q, session, rec, isNew } = c, day = localDay(), days = practiceDays(state); setGround('sky');
   const mine = pool(content.bank, state.me), shown = mine.some(x => x.id === q.id) ? mine : [...mine, q];
-  const t = tree({ questions: shown, sessions: state.sessions, day, links: false, hide: isNew ? q.id : null, label: isNew ? 'The trust tree, with a new shoot for the answer you just gave' : 'The trust tree' });
+  const t = tree({ questions: shown, sessions: state.sessions, day, links: false, hide: isNew ? q.id : null, label: 'The trust tree' });
+  const grows = isNew && t.spots.some(x => x.q.id === q.id);   // a limb with all its twigs taken has no place for another shoot
+  if (grows) t.svg.setAttribute('aria-label', 'The trust tree, with a new shoot for the answer you just gave');
   const said = counts(state.sessions)[q.id], first = state.sessions.filter(s => s.day === day).length === 1;
   const advice = kind === 'practice' ? ladderAdvice(state) : null, to = advice && content.ladder.steps.find(x => x.step === state.step + (advice === 'up' ? 1 : -1));
   const move = to && h('div', { class: 'note move' }, h('p', {}, advice === 'up' ? `Two steady answers in a row. Ready for step ${to.step}: ${to.name.toLowerCase()}?` : `That one was rough. Go back to step ${to.step} for a while?`),
     h('div', { class: 'pair' }, h('button', { type: 'button', class: 'btn', onclick: e => { update(st => { st.step = to.step; st.stepSince = new Date().toISOString(); }); e.target.closest('.move').replaceChildren(h('p', {}, `You are on step ${to.step} now.`)); } }, advice === 'up' ? 'Move up' : 'Go back a step'), h('button', { type: 'button', class: 'btn quiet', onclick: e => e.target.closest('.move').remove() }, 'Stay here')));
   root.replaceChildren(h('div', { class: 'done' },
     h('div', { class: 'land' }, h('h1', { tabindex: -1, class: first ? 'days' : null }, first ? [h('b', {}, String(days)), ' ', h('span', {}, days === 1 ? 'day practised' : 'days practised')] : 'Saved'),
-      h('p', { class: 'done-line' }, isNew ? (q.tag === 'All' ? 'A new shoot on the trunk. This question asks for all three kinds of trust.' : `A new shoot on “${tagName(q.tag)}”`) : `You have answered this one ${times(said)} now.`), t.svg),
+      h('p', { class: 'done-line' }, grows ? (q.tag === 'All' ? 'A new shoot on the trunk. This question asks for all three kinds of trust.' : `A new shoot on “${tagName(q.tag)}”`) : isNew ? `Your first answer to this one. It counts for “${tagName(q.tag)}”, but that limb of the tree is full.` : `You have answered this one ${times(said)} now.`), t.svg),
     h('div', { class: 'done-end' }, move,
       h('a', { class: `btn big${move ? ' quiet' : ''}`, href: kind === 'practice' ? '#practise' : '#today' }, kind === 'practice' ? 'Choose another question' : 'Back to today'),
       kind === 'daily' && h('button', { type: 'button', class: 'btn quiet', onclick: () => scoreLater(root, c) }, 'Score this answer against examples'),
       rec && downloadButton(rec, q))));
   root.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); say(`${first ? `${plural(days, 'day')} practised.` : ''} Saved.`);
-  if (isNew) setTimeout(() => growShoot(t, q.id), 350);
+  if (grows) setTimeout(() => growShoot(t, q.id), 350);
 }
 
 function scoreLater(root, c) {
