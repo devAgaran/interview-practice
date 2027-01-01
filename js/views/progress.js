@@ -3,7 +3,7 @@ import { h, s, icon, clock, niceDate, plural, megabytes, saveFile, ask, device }
 import { content, findQuestion, tagName } from '../content.js';
 import { state, update, recordings, exportText, readExport, addExport, eraseAll, protect, isProtected, canSave } from '../store.js';
 import { localDay, practiceDays, scoresByQuestion, baselineTotals, TAGS } from '../rules.js';
-import { page } from '../shell.js';
+import { mainPage } from '../shell.js';
 import { player } from '../player.js';
 import { checkMarks, scoreSheet, yesNo, CHECKS } from './marking.js';
 import { recordingName, downloadButton, touch } from './drill.js';
@@ -57,7 +57,7 @@ export async function progress() {
   const guard = h('p', {}, safe ? 'This browser has agreed not to clear this site by itself.' : `This browser may clear this site if the ${device} runs very low on space. ${device === 'phone' ? 'Adding the site to your Home Screen helps.' : 'Installing the site helps.'}`);
 
   const t = run?.finished ? baselineTotals(content.baseline.questions, run) : null;
-  return { el: page('Progress',
+  return { el: mainPage('Progress',
     !canSave && h('p', { class: 'note bad' }, 'This browser is not letting the site save. Your progress will be lost when you close it.'),
     days ? h('p', { class: 'days' }, h('b', {}, String(days)), h('span', {}, days === 1 ? 'day practised' : 'days practised', h('small', {}, `${plural(all.length, 'answer')} given. Missed days take nothing away.`)))
       : h('div', { class: 'stack' }, h('p', { class: 'lead' }, 'Nothing here yet. Your first answer starts the count.'), h('a', { class: 'btn big', href: '#drill' }, icon('mic', 22), 'Speak today’s answer')),
@@ -73,7 +73,7 @@ export async function progress() {
       brave && h('p', { class: 'note' }, 'You are using Brave. In Shields, keep “Forget me when I close this site” off, or your progress is wiped each time.'),
       installPart(),
       h('button', { type: 'button', class: 'link danger', onclick: async () => { if (await ask({ title: 'Erase everything?', text: 'Every score, note and recording in this browser is deleted. This cannot be undone.', choices: [{ label: 'Keep it all', value: '', main: true }, { label: 'Erase', value: 'yes' }] })) { await eraseAll(); location.hash = 'today'; dispatchEvent(new Event('progress-changed')); } } }, 'Erase everything')),
-    h('p', { class: 'fine version' }, `Version ${VERSION}, ${VERSION_DATE}. New versions arrive by themselves. `, h('a', { href: '#about' }, 'About this site'))), ground: 'sheet', tab: 'progress' };
+    h('p', { class: 'fine version' }, `Version ${VERSION}, ${VERSION_DATE}. New versions arrive by themselves. `, h('a', { href: '#guide' }, 'How to use this site'), ' · ', h('a', { href: '#about' }, 'About this site'))), ground: 'sheet', tab: 'progress' };
 }
 
 let offer = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; dispatchEvent(new Event('can-install')); });

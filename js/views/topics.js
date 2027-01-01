@@ -4,7 +4,7 @@ import { h, icon, clock, times, niceDate, device } from '../ui.js';
 import { content, loadTopic, render, phraseBank, drillSteps, tagName, blanks, findTopic, findQuestion, topicLink } from '../content.js';
 import { state, update } from '../store.js';
 import { pool, counts } from '../rules.js';
-import { page, backLink, setGround, go } from '../shell.js';
+import { mainPage, backLink, setGround, go } from '../shell.js';
 import { speakFlow } from './speak.js';
 import { yesNo } from './marking.js';
 import { keep, touch, downloadButton, lengthLine } from './drill.js';
@@ -17,7 +17,7 @@ export async function topics() {
   const areas = [...new Set(content.topics.map(t => t.area))];
   const row = t => h('li', {}, h('a', { href: topicLink(t.id) }, areas.length > 1 ? h('h3', {}, t.title) : h('h2', {}, t.title), h('p', {}, t.summary),
     h('small', {}, `${tagName(t.tag)}. Drill: ${t.minutes} minutes${drills(t.id) ? `, done ${times(drills(t.id))}` : ''}. Added ${niceDate(t.added)}.`)));
-  return { el: page('Topics', h('p', { class: 'lead' }, 'Each topic takes one part of the interview apart, then gets you to say your own answer.'),
+  return { el: mainPage('Topics', h('p', { class: 'lead' }, 'Each topic takes one part of the interview apart, then gets you to say your own answer.'),
     areas.map(a => h('section', {}, areas.length > 1 && h('h2', {}, a), h('ul', { class: 'topic-list' }, content.topics.filter(t => t.area === a).map(row)))),
     h('p', { class: 'fine' }, content.coming ? `More topics are being written. Next: ${content.coming}.` : 'More topics are being written.')), ground: 'sheet', tab: 'topics' };
 }

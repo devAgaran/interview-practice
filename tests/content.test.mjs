@@ -42,6 +42,10 @@ test('every drill can run: known steps, a real question, at most three takes, th
     assert.equal(t.section('Self-check').text.split('\n').filter(x => x.startsWith('- ')).length, 3, `${id}: three self-checks`); assert.match(t.section('Drill').text, /\*\*Stop here\.\*\* /, `${id}: the drill says when to stop`);
   }
 });
+test('the guide explains every tab, in the order of the bottom bar', () => {
+  const g = parseTopic(read('content/guide.md')), tabs = [...read('js/shell.js').match(/const TABS = (\[.+\]);/)[1].matchAll(/, '(.+?)'\]/g)].map(m => m[1]);
+  assert.ok(g.title && g.summary); assert.equal(tabs.length, 4); assert.deepEqual([...g.section('The four tabs').text.matchAll(/^- \*\*(.+?):\*\* ./gm)].map(m => m[1]), tabs);
+});
 test('the site never talks to another server', () => {
   for (const f of files.filter(f => /^js\/(?!vendor)/.test(f) && f.endsWith('.js'))) assert.doesNotMatch(read(f).replaceAll('http://www.w3.org/2000/svg', ''), /https?:\/\//, f);
 });

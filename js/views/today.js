@@ -4,6 +4,7 @@ import { content, tagName, topicLink } from '../content.js';
 import { state } from '../store.js';
 import { localDay, addDays, todaysQuestion, doneToday, practiceDays, lineFor, pool, counts, TAGS } from '../rules.js';
 import { tree } from '../tree.js';
+import { helpLink } from '../shell.js';
 
 /** A couplet has two lines, of four words and three. Set it a little smaller to keep each on one line. If that would make it hard to read, let the line run over with an indent, as printed verse does. */
 function keepLines(el) {
@@ -25,10 +26,11 @@ export async function today() {
   const day = localDay(), mine = pool(content.bank, state.me), n = counts(state.sessions), q = todaysQuestion(content.bank, state, day), done = doneToday(state, day), days = practiceDays(state);
   const said = tag => mine.filter(x => x.tag === tag && n[x.id]).length, of = tag => mine.filter(x => x.tag === tag).length, total = mine.filter(x => n[x.id]).length;
   const t = tree({ questions: mine, sessions: state.sessions, day, label: `The trust tree. ${total} of ${mine.length} questions answered aloud so far.` });
+  const firstVisit = !state.sessions.length && !state.baselines.length;   // until the first answer, the guide gets a button of its own
   const run = state.baselines[0], next = content.topics.find(x => !state.sessions.some(y => y.kind === 'topic' && y.topic === x.id)) || content.topics.at(-1);   // the first topic whose drill is not done yet
   const el = h('div', { class: 'home' },
     h('div', { class: 'land' },
-      h('header', { class: 'home-bar' }, h('span', { class: 'site' }, 'Interview Practice'), days > 0 && h('a', { href: '#progress' }, plural(days, 'day'), ' practised')),
+      h('header', { class: 'home-bar' }, h('span', { class: 'site' }, 'Interview Practice'), h('span', { class: 'home-links' }, days > 0 && h('a', { href: '#progress' }, plural(days, 'day'), ' practised'), helpLink())),
       h('nav', { class: 'three', 'aria-label': 'The three trust questions' }, TAGS.map(tag => h('a', { href: `#practise-${tag.toLowerCase()}` }, h('b', {}, tagName(tag)), h('span', {}, `${said(tag)} of ${of(tag)} spoken`)))),
       t.svg),
     h('section', { class: 'soil', 'aria-labelledby': 'q-title' },
@@ -36,6 +38,7 @@ export async function today() {
       h('p', { class: `question ${bigness(q.text)}` }, q.text),
       done ? h('p', { class: 'fine' }, done.mode === 'typed' ? 'You typed your answer.' : `You spoke for ${clock(done.seconds)}.`, ' A new question comes tomorrow.') : null,
       done ? h('a', { class: 'btn big quiet', href: '#practise' }, 'Practise another') : h('a', { class: 'btn big', href: '#drill' }, icon('mic', 22), 'Speak your answer'),
+      firstVisit && h('a', { class: 'btn quiet', href: '#guide' }, 'New here? How to use this site'),
       dailyLine(lineFor(content.lines, state, day))),
     h('div', { class: 'below' },
       !run?.finished && h('section', {}, h('h2', {}, run ? 'Your day 1 is not finished' : 'Record your day 1'),

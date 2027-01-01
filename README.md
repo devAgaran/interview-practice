@@ -10,7 +10,7 @@ There is no account. Recordings, scores and notes stay in the browser and are ne
 
 | Folder or file | What it holds |
 |---|---|
-| `content/` | Every question, topic, score example and daily line. Change the words here, not in the code. `topics.json` lists the topics. |
+| `content/` | Every question, topic, score example and daily line. Change the words here, not in the code. `topics.json` lists the topics. `guide.md` is the page “How to use this site”. |
 | `js/views/` | One file for each page |
 | `js/rules.js` | The rules: which question comes next, when the ladder moves, how scores add up |
 | `js/recorder.js`, `js/player.js`, `js/wave.js` | Recording and playing back |

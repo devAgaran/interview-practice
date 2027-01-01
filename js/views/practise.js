@@ -3,7 +3,7 @@ import { h, icon, times, niceDate } from '../ui.js';
 import { content, tagName } from '../content.js';
 import { state, update } from '../store.js';
 import { pool, counts } from '../rules.js';
-import { page, go, backLink } from '../shell.js';
+import { mainPage, go, backLink } from '../shell.js';
 import { tickBox } from './marking.js';
 
 const lower = x => x.charAt(0).toLowerCase() + x.slice(1);
@@ -30,7 +30,7 @@ export async function practise({ params }) {
       pick(some), h('p', { class: 'fine' }, `You are on step ${step.step} of the ladder: ${lower(step.name)}. `, h('a', { href: '#practise' }, 'Change it')), h('ul', { class: 'questions' }, some.map(row))), ground: 'sheet', tab: 'practise' };
   }
 
-  const el = page('Practise', ladder, pick(mine),
+  const el = mainPage('Practise', ladder, pick(mine),
     ['All', 'Q1', 'Q2', 'Q3'].map(tag => { const some = mine.filter(q => q.tag === tag); return some.length ? h('section', { class: 'group' }, h('h2', {}, tagName(tag)), h('ul', { class: 'questions' }, some.map(row))) : null; }),
     h('fieldset', { class: 'mine' }, h('legend', {}, 'Questions for you'),
       tickBox('I’m changing careers', state.me.switching, on => { update(st => { st.me.switching = on; }); redraw(); }, 'Adds the question about why.'),

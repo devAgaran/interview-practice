@@ -16,11 +16,15 @@ export const getGuard = () => guard;
 
 export const go = hash => { location.hash = hash; };
 
-const TABS = [['today', 'Today'], ['practise', 'Practise'], ['topics', 'Topics'], ['progress', 'Progress']];
+export const TABS = [['today', 'Today'], ['practise', 'Practise'], ['topics', 'Topics'], ['progress', 'Progress']];
 export function tabs(current) {
   return h('nav', { class: 'tabs', 'aria-label': 'Main' }, TABS.map(([id, label]) => h('a', { href: `#${id}`, 'aria-current': id === current ? 'page' : null }, icon(id), h('span', {}, label))));
 }
 
 /** A plain white page with a title. */
 export const page = (title, ...kids) => h('div', { class: 'page' }, h('h1', { tabindex: -1 }, title), ...kids);
+/** The way to the guide. It stands in the same corner on all four main pages. */
+export const helpLink = () => h('a', { class: 'help', href: '#guide', 'aria-label': 'Help: how to use this site' }, 'Help');
+/** One of the main pages: its title, with Help beside it. */
+export const mainPage = (title, ...kids) => h('div', { class: 'page' }, h('header', { class: 'page-head' }, h('h1', { tabindex: -1 }, title), helpLink()), ...kids);
 export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back', 20), label);

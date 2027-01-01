@@ -12,8 +12,9 @@ import { topics, topic, topicDrill } from './views/topics.js';
 import { baseline } from './views/baseline.js';
 import { progress } from './views/progress.js';
 import { about } from './views/about.js';
+import { guide } from './views/guide.js';
 
-const ROUTES = [[/^(?:today)?$/, today], [/^practise(?:-(q[123]))?$/, practise], [/^topics$/, topics], [/^topic-(\d+-\d+)$/, topic], [/^progress$/, progress], [/^about$/, about],
+const ROUTES = [[/^(?:today)?$/, today], [/^practise(?:-(q[123]))?$/, practise], [/^topics$/, topics], [/^topic-(\d+-\d+)$/, topic], [/^progress$/, progress], [/^about$/, about], [/^guide$/, guide],
   // These four fill the screen themselves and change it as they go.
   [/^drill$/, daily, true], [/^ask-([\w-]+)$/, askOne, true], [/^topic-(\d+-\d+)-drill$/, topicDrill, true], [/^baseline$/, baseline, true]];
 

@@ -43,6 +43,10 @@ export async function loadTopic(id) {
   return cache.get(id);
 }
 
+let guideText = null;
+/** How to use the site: a title, a summary and a few short sections. */
+export async function loadGuide() { return guideText ||= parseTopic(await file('content/guide.md', 'text')); }
+
 /** Markdown from our own content files to HTML. Wide tables become stacked rows on a phone. */
 export function render(md) {
   const box = document.createElement('div'); box.className = 'prose'; box.innerHTML = marked.parse(md, { gfm: true });
